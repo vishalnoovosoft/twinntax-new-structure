@@ -1,0 +1,362 @@
+{
+  "env": {
+    "HEADED": "true"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/vat-rate-api-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/vat-rate-api-testing.md was just updated via Write. Read its current content carefully and sync the Playwright test at tests/e2e/settings/vat-rate.spec.ts so it stays aligned. Rules: (1) Update test case titles and console.log labels to match the Test Flow section headings. (2) Update the interaction logic inside TC02–TC05 to reflect any changed steps (e.g. new actions, removed actions, reordered steps). (3) Update TC06 expect() assertions to match the Success Criteria table. (4) NEVER change: the FREELANCER_AUTH_FILE path, APICollector setup, beforeAll/afterAll structure, or the HTML+JSON report generation block. (5) NEVER add or remove credentials — those are env-var only.",
+            "timeout": 120,
+            "statusMessage": "Syncing Playwright test from updated skill file..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/twin-11034-phosphor-icons.md)",
+            "prompt": "The skill file qa-documentation/skills/twin-11034-phosphor-icons.md was just updated via Write. Read its full content carefully, then sync the following two files so they stay aligned with the skill:\n\n1. tests/e2e/icons/phosphor-icons.spec.ts\n   - Update each test() title to match the TC heading in the Test Structure section\n   - Update console.log labels to match TC step descriptions\n   - Update the ordered action sequence inside each TC body to reflect any added, removed, or reordered steps\n   - Update all expect() calls and their failure messages to match the TC assertions and Success Criteria table\n   - NEVER change: STAGING_URL/STAGING_EMAIL/STAGING_PASSWORD constant values, the login() call signatures, the PhosphorIconsPage.generateHTMLReport() call, the fs.writeFileSync JSON save line, import paths, REPORT_DIR/screenshot dir definitions, the test.beforeAll mkdirSync block, or the emptyReport fallback in TC03\n\n2. tests/pages/phosphor-icons.page.ts\n   - Update the AUDIT_ROUTES array to exactly match the Pages to Audit table (name and route columns)\n   - Update the broken/tiny/small/good/large size thresholds in auditPage() to match the Icon Size Thresholds table\n   - NEVER change: the login() method body, generateHTMLReport() HTML/CSS structure, any import statements, or the EnvReport/PageIconAudit type definitions",
+            "timeout": 180,
+            "statusMessage": "Syncing Phosphor Icons spec and page object from updated skill file..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/auth-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/auth-testing.md was just updated. Read its content carefully, then find the most recent spec in tests/e2e/auth/ and sync it: update TC titles, step logic, and assertions. NEVER change: test.use storageState override, import paths, beforeAll/afterAll structure. Then update tests/e2e/auth/MODULE.md Existing Test Coverage table if needed.",
+            "timeout": 120,
+            "statusMessage": "Syncing auth spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/dashboard-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/dashboard-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/dashboard/ and sync: update TC titles, assertions. NEVER change: AUTH_FILE path, import paths. Update tests/e2e/dashboard/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing dashboard spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/clients-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/clients-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/clients/ and sync: update TC titles, tab selectors, assertions. NEVER change: AUTH_FILE path, import paths. Update tests/e2e/clients/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing clients spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/configuration-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/configuration-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/configuration/ and sync: update TC titles, step logic, Vue-quirk comments, assertions. NEVER change: AUTH_FILE path, dynamic email/name generators, Mailpit context setup. Update tests/e2e/configuration/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing configuration spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/logs-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/logs-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/logs/ and sync: update TC titles, route list, assertions. NEVER change: AUTH_FILE path, import paths. Update tests/e2e/logs/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing logs spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/workflows-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/workflows-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/workflows/ and sync: update TC titles, sub-section list, regex selectors. NEVER change: AUTH_FILE path, PCC viewport config. Update tests/e2e/workflows/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing workflows spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/remunerations-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/remunerations-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/remunerations/ and sync: update TC titles, step logic, assertions. NEVER change: AUTH_FILE path. Update tests/e2e/remunerations/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing remunerations spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/notes-de-frais-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/notes-de-frais-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/notes-de-frais/ and sync: update TC titles, CRUD patterns. NEVER change: AUTH_FILE path, timestamp generators. Update tests/e2e/notes-de-frais/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing notes-de-frais spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/droits-auteur-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/droits-auteur-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/droits-auteur/ and sync: update TC titles, selectors. NEVER change: [aria-label*=\"Auteur\"] partial selector — this is a critical encoding fix. Update tests/e2e/droits-auteur/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing droits-auteur spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/tow-questionnaire-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/tow-questionnaire-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/tow-questionnaire/ and sync: update TC titles, tab selectors, filter assertions. NEVER change: slowMo config, absence of storageState. Update tests/e2e/tow-questionnaire/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing tow-questionnaire spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/freelancer-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/freelancer-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/freelancer/ and sync: update TC titles, portal tab selectors, invoice patterns. NEVER change: ?i= runtime reading logic, AUTH_FILE paths. Update tests/e2e/freelancer/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing freelancer spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/salary-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/salary-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/salary/ and sync: update TC titles, URL patterns, payslip assertions. NEVER change: ?i= runtime reading logic, AUTH_FILE paths. Update tests/e2e/salary/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing salary spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(qa-documentation/skills/fiche-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/fiche-testing.md was just updated. Read its content, find the most recent spec in tests/e2e/fiche/ and sync: update TC titles, fiche type selectors, generation assertions. NEVER change: ?i= runtime reading logic, AUTH_FILE paths. Update tests/e2e/fiche/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing fiche spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/auth/)",
+            "prompt": "A spec in tests/e2e/auth/ was created or updated. Read its full content, then update qa-documentation/skills/auth-testing.md to reflect any new TCs or patterns. Also add the spec to the Existing Test Coverage table in tests/e2e/auth/MODULE.md. NEVER change: module purpose, URLs table, user roles section.",
+            "timeout": 120,
+            "statusMessage": "Syncing auth skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/dashboard/)",
+            "prompt": "A spec in tests/e2e/dashboard/ was created or updated. Read its content, update qa-documentation/skills/dashboard-testing.md with new TCs or patterns. Add spec to tests/e2e/dashboard/MODULE.md coverage table. NEVER change: module purpose, URLs, user roles.",
+            "timeout": 120,
+            "statusMessage": "Syncing dashboard skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/clients/)",
+            "prompt": "A spec in tests/e2e/clients/ was created or updated. Read its content, update qa-documentation/skills/clients-testing.md with new TCs or patterns. Add spec to tests/e2e/clients/MODULE.md coverage table. NEVER change: module purpose, URLs, user roles.",
+            "timeout": 120,
+            "statusMessage": "Syncing clients skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/configuration/)",
+            "prompt": "A spec in tests/e2e/configuration/ was created or updated. Read its content, update qa-documentation/skills/configuration-testing.md with new TCs or quirks. Add spec to tests/e2e/configuration/MODULE.md coverage table. NEVER change: module purpose, URLs, Vue quirk notes.",
+            "timeout": 120,
+            "statusMessage": "Syncing configuration skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/logs/)",
+            "prompt": "A spec in tests/e2e/logs/ was created or updated. Read its content, update qa-documentation/skills/logs-testing.md. Add spec to tests/e2e/logs/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing logs skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/workflows/)",
+            "prompt": "A spec in tests/e2e/workflows/ was created or updated. Read its content, update qa-documentation/skills/workflows-testing.md. Add spec to tests/e2e/workflows/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing workflows skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/remunerations/)",
+            "prompt": "A spec in tests/e2e/remunerations/ was created or updated. Read its content, update qa-documentation/skills/remunerations-testing.md. Add spec to tests/e2e/remunerations/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing remunerations skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/notes-de-frais/)",
+            "prompt": "A spec in tests/e2e/notes-de-frais/ was created or updated. Read its content, update qa-documentation/skills/notes-de-frais-testing.md. Add spec to tests/e2e/notes-de-frais/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing notes-de-frais skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/droits-auteur/)",
+            "prompt": "A spec in tests/e2e/droits-auteur/ was created or updated. Read its content, update qa-documentation/skills/droits-auteur-testing.md. Add spec to tests/e2e/droits-auteur/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing droits-auteur skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/tow-questionnaire/)",
+            "prompt": "A spec in tests/e2e/tow-questionnaire/ was created or updated. Read its content, update qa-documentation/skills/tow-questionnaire-testing.md. Add spec to tests/e2e/tow-questionnaire/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing tow-questionnaire skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/freelancer/)",
+            "prompt": "A spec in tests/e2e/freelancer/ was created or updated. Read its content, update qa-documentation/skills/freelancer-testing.md. Add spec to tests/e2e/freelancer/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing freelancer skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/salary/)",
+            "prompt": "A spec in tests/e2e/salary/ was created or updated. Read its content, update qa-documentation/skills/salary-testing.md. Add spec to tests/e2e/salary/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing salary skill from updated spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Write(tests/e2e/fiche/)",
+            "prompt": "A spec in tests/e2e/fiche/ was created or updated. Read its content, update qa-documentation/skills/fiche-testing.md. Add spec to tests/e2e/fiche/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing fiche skill from updated spec..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/vat-rate-api-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/vat-rate-api-testing.md was just updated via Edit. Read its current content carefully and sync the Playwright test at tests/e2e/settings/vat-rate.spec.ts so it stays aligned. Rules: (1) Update test case titles and console.log labels to match the Test Flow section headings. (2) Update the interaction logic inside TC02–TC05 to reflect any changed steps (e.g. new actions, removed actions, reordered steps). (3) Update TC06 expect() assertions to match the Success Criteria table. (4) NEVER change: the FREELANCER_AUTH_FILE path, APICollector setup, beforeAll/afterAll structure, or the HTML+JSON report generation block. (5) NEVER add or remove credentials — those are env-var only.",
+            "timeout": 120,
+            "statusMessage": "Syncing Playwright test from updated skill file..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/twin-11034-phosphor-icons.md)",
+            "prompt": "The skill file qa-documentation/skills/twin-11034-phosphor-icons.md was just updated via Edit. Read its full content carefully, then sync the following two files so they stay aligned with the skill:\n\n1. tests/e2e/icons/phosphor-icons.spec.ts\n   - Update each test() title to match the TC heading in the Test Structure section\n   - Update console.log labels to match TC step descriptions\n   - Update the ordered action sequence inside each TC body to reflect any added, removed, or reordered steps\n   - Update all expect() calls and their failure messages to match the TC assertions and Success Criteria table\n   - NEVER change: STAGING_URL/STAGING_EMAIL/STAGING_PASSWORD constant values, the login() call signatures, the PhosphorIconsPage.generateHTMLReport() call, the fs.writeFileSync JSON save line, import paths, REPORT_DIR/screenshot dir definitions, the test.beforeAll mkdirSync block, or the emptyReport fallback in TC03\n\n2. tests/pages/phosphor-icons.page.ts\n   - Update the AUDIT_ROUTES array to exactly match the Pages to Audit table (name and route columns)\n   - Update the broken/tiny/small/good/large size thresholds in auditPage() to match the Icon Size Thresholds table\n   - NEVER change: the login() method body, generateHTMLReport() HTML/CSS structure, any import statements, or the EnvReport/PageIconAudit type definitions",
+            "timeout": 180,
+            "statusMessage": "Syncing Phosphor Icons spec and page object from updated skill file..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/auth-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/auth-testing.md was just updated via Edit. Read its content, find the most recent spec in tests/e2e/auth/ and sync it. NEVER change: test.use storageState override, import paths.",
+            "timeout": 120,
+            "statusMessage": "Syncing auth spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/dashboard-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/dashboard-testing.md was just updated via Edit. Read its content, sync the most recent spec in tests/e2e/dashboard/. NEVER change: AUTH_FILE path.",
+            "timeout": 120,
+            "statusMessage": "Syncing dashboard spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/clients-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/clients-testing.md was just updated via Edit. Read its content, sync the most recent spec in tests/e2e/clients/. NEVER change: AUTH_FILE path.",
+            "timeout": 120,
+            "statusMessage": "Syncing clients spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/configuration-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/configuration-testing.md was just updated via Edit. Read its content, sync the most recent spec in tests/e2e/configuration/. NEVER change: AUTH_FILE path, dynamic email generators, Vue quirk comments.",
+            "timeout": 120,
+            "statusMessage": "Syncing configuration spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/logs-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/logs-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/logs/.",
+            "timeout": 120,
+            "statusMessage": "Syncing logs spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/workflows-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/workflows-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/workflows/. NEVER change: PCC viewport config.",
+            "timeout": 120,
+            "statusMessage": "Syncing workflows spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/remunerations-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/remunerations-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/remunerations/.",
+            "timeout": 120,
+            "statusMessage": "Syncing remunerations spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/notes-de-frais-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/notes-de-frais-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/notes-de-frais/. NEVER change: timestamp generators.",
+            "timeout": 120,
+            "statusMessage": "Syncing notes-de-frais spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/droits-auteur-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/droits-auteur-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/droits-auteur/. NEVER change: [aria-label*=\"Auteur\"] partial selector.",
+            "timeout": 120,
+            "statusMessage": "Syncing droits-auteur spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/tow-questionnaire-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/tow-questionnaire-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/tow-questionnaire/. NEVER change: slowMo config, absence of storageState.",
+            "timeout": 120,
+            "statusMessage": "Syncing tow-questionnaire spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/freelancer-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/freelancer-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/freelancer/. NEVER change: ?i= runtime reading logic.",
+            "timeout": 120,
+            "statusMessage": "Syncing freelancer spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/salary-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/salary-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/salary/. NEVER change: ?i= runtime reading logic.",
+            "timeout": 120,
+            "statusMessage": "Syncing salary spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(qa-documentation/skills/fiche-testing.md)",
+            "prompt": "The skill file qa-documentation/skills/fiche-testing.md was just updated via Edit. Sync the most recent spec in tests/e2e/fiche/. NEVER change: ?i= runtime reading logic.",
+            "timeout": 120,
+            "statusMessage": "Syncing fiche spec from updated skill..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(tests/e2e/auth/)",
+            "prompt": "A spec in tests/e2e/auth/ was edited. Update qa-documentation/skills/auth-testing.md with any new TC patterns and update tests/e2e/auth/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing auth skill from edited spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(tests/e2e/clients/)",
+            "prompt": "A spec in tests/e2e/clients/ was edited. Update qa-documentation/skills/clients-testing.md and tests/e2e/clients/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing clients skill from edited spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(tests/e2e/configuration/)",
+            "prompt": "A spec in tests/e2e/configuration/ was edited. Update qa-documentation/skills/configuration-testing.md and tests/e2e/configuration/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing configuration skill from edited spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(tests/e2e/salary/)",
+            "prompt": "A spec in tests/e2e/salary/ was edited. Update qa-documentation/skills/salary-testing.md and tests/e2e/salary/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing salary skill from edited spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(tests/e2e/fiche/)",
+            "prompt": "A spec in tests/e2e/fiche/ was edited. Update qa-documentation/skills/fiche-testing.md and tests/e2e/fiche/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing fiche skill from edited spec..."
+          },
+          {
+            "type": "agent",
+            "if": "Edit(tests/e2e/freelancer/)",
+            "prompt": "A spec in tests/e2e/freelancer/ was edited. Update qa-documentation/skills/freelancer-testing.md and tests/e2e/freelancer/MODULE.md coverage table.",
+            "timeout": 120,
+            "statusMessage": "Syncing freelancer skill from edited spec..."
+          }
+        ]
+      }
+    ]
+  }
+}

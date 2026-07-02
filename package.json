@@ -1,0 +1,23 @@
+{
+  "name": "twinntax-new-structure",
+  "version": "1.0.0",
+  "description": "Playwright automation for the Twinntax accounting app",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:report": "npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "dotenv": "^17.4.2",
+    "exceljs": "^4.4.0",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,33 @@
+name: Playwright Tests
+on:
+  workflow_dispatch:
+  #push:
+  #pull_request:
+jobs:
+  test:
+    env:
+      BASE_URL: ${{vars.BASE_URL}}
+      STAGING_BASE_URL: ${{vars.STAGING_BASE_URL}}
+      QA_DEV_EMAIL: ${{vars.QA_DEV_EMAIL}}
+      QA_DEV_PASSWORD: ${{secrets.QA_DEV_PASSWORD}}
+      QA_STAGING_EMAIL: ${{vars.QA_STAGING_EMAIL}}
+      QA_STAGING_PASSWORD: ${{secrets.QA_STAGING_PASSWORD}}
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run Playwright tests
+      run: npx playwright test
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 30

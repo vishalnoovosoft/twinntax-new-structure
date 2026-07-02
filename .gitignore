@@ -1,0 +1,29 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+.auth/
+
+# Test Reports (generated artifacts - but keep folder structure with .gitkeep)
+/Reports/**
+!/Reports/.gitkeep
+!/Reports/**/.gitkeep
+/api-reports/**
+!/api-reports/.gitkeep
+
+# Screenshots (test artifacts - but keep folder structure with .gitkeep)
+/screenshots/**
+!/screenshots/.gitkeep
+!/screenshots/**/.gitkeep
+
+# Environment variables (never commit real credentials)
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
