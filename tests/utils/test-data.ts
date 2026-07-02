@@ -1,6 +1,19 @@
 // ─── Users ────────────────────────────────────────────────────────────────────
 
 export const USERS = {
+  admin: {
+    email: process.env.ADMIN_EMAIL!,
+    password: process.env.ADMIN_PASSWORD!,
+    name: process.env.ADMIN_NAME!,
+  },
+  freelancer: {
+    email: process.env.FREELANCER_EMAIL!,
+    password: process.env.FREELANCER_PASSWORD!,
+  },
+  pccAdmin: {
+    email: process.env.SMOKETEST_ADMIN_EMAIL!,
+    password: process.env.SMOKETEST_ADMIN_PASSWORD!,
+  },
   qaDev: {
     email: process.env.QA_DEV_EMAIL!,
     password: process.env.QA_DEV_PASSWORD!,

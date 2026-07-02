@@ -6,8 +6,8 @@ export const AUTH_FILE = path.join(__dirname, '../../.auth/user.json');
 
 /**
  * Runs once before all tests.
- * Logs in to the dev environment and saves the browser session to .auth/user.json
- * All tests that depend on the "setup" project reuse this session.
+ * Logs in and saves the browser session to .auth/user.json
+ * All tests that depend on "setup" project reuse this session.
  */
 setup('authenticate', async ({ page }) => {
   await page.goto(`${BASE_URL}/login`);
@@ -17,13 +17,13 @@ setup('authenticate', async ({ page }) => {
     .getByLabel(/email/i)
     .or(page.getByPlaceholder(/email/i))
     .first()
-    .fill(USERS.qaDev.email);
+    .fill(USERS.admin.email);
 
   await page
     .getByLabel(/password/i)
     .or(page.getByPlaceholder(/password/i))
     .first()
-    .fill(USERS.qaDev.password);
+    .fill(USERS.admin.password);
 
   await page.getByRole('button', { name: /login|sign in|connexion/i }).first().click();
 
@@ -32,5 +32,5 @@ setup('authenticate', async ({ page }) => {
 
   // Save the authenticated session
   await page.context().storageState({ path: AUTH_FILE });
-  console.log('✅ Dev auth session saved to', AUTH_FILE);
+  console.log('✅ Auth session saved to', AUTH_FILE);
 });
