@@ -11,7 +11,7 @@ Tests the freelancer portal: listing page, portal entry, and 6 invoice sub-modul
 
 ## Pre-conditions
 - Auth: `.auth/user.json` (admin session for listing + portal access)
-- Freelancer auth: `.auth/freelancer.json` (for freelancer accessing own portal)
+- Freelancer auth: `.auth/freelancer.json` (for freelancer accessing own portal) — backed by `process.env.DEV_FREELANCER_EMAIL` / `DEV_FREELANCER_PASSWORD` (dev environment; `.env` keeps `DEV_*` and `STAGING_*` credential sections separate, never mix them)
 - Agent: `agent-freelancer` (depends on `setup`)
 - `?i=` param: ALWAYS read from URL — never hardcode `QkRd`
 - Page object: create `tests/pages/freelancer.page.ts` if not exists

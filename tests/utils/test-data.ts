@@ -2,25 +2,33 @@
 
 export const USERS = {
   admin: {
-    email: process.env.ADMIN_EMAIL!,
-    password: process.env.ADMIN_PASSWORD!,
-    name: process.env.ADMIN_NAME!,
+    email: process.env.DEV_ACCOUNTANT_EMAIL!,
+    password: process.env.DEV_ACCOUNTANT_PASSWORD!,
+    name: process.env.DEV_ACCOUNTANT_NAME!,
   },
   freelancer: {
-    email: process.env.FREELANCER_EMAIL!,
-    password: process.env.FREELANCER_PASSWORD!,
+    email: process.env.DEV_FREELANCER_EMAIL!,
+    password: process.env.DEV_FREELANCER_PASSWORD!,
   },
   pccAdmin: {
     email: process.env.SMOKETEST_ADMIN_EMAIL!,
     password: process.env.SMOKETEST_ADMIN_PASSWORD!,
   },
   qaDev: {
-    email: process.env.QA_DEV_EMAIL!,
-    password: process.env.QA_DEV_PASSWORD!,
+    email: process.env.DEV_SUPER_ADMIN_EMAIL!,
+    password: process.env.DEV_SUPER_ADMIN_PASSWORD!,
   },
   qaStaging: {
-    email: process.env.QA_STAGING_EMAIL!,
-    password: process.env.QA_STAGING_PASSWORD!,
+    email: process.env.STAGING_SUPER_ADMIN_EMAIL!,
+    password: process.env.STAGING_SUPER_ADMIN_PASSWORD!,
+  },
+  salaryDev: {
+    email: process.env.DEV_SALARY_EMAIL!,
+    password: process.env.DEV_SALARY_PASSWORD!,
+  },
+  salaryStaging: {
+    email: process.env.STAGING_SALARY_EMAIL!,
+    password: process.env.STAGING_SALARY_PASSWORD!,
   },
 };
 

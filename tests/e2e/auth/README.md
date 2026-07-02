@@ -17,7 +17,7 @@
 - Check "Login with Microsoft Azure" SSO button is visible
 
 ### 2. Positive Login
-- Login with valid credentials (set via `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`)
+- Login with valid credentials (set via `DEV_ACCOUNTANT_EMAIL` / `DEV_ACCOUNTANT_PASSWORD` in `.env`)
 - Verify redirect away from `/login` after successful login
 - Verify dashboard greeting `Hello Michel` is visible
 - Verify session is established (sidebar menus visible)

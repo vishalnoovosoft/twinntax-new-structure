@@ -11,7 +11,7 @@ Tests all entry-point flows: credential login, Azure SSO (manual only), registra
 
 ## Pre-conditions
 - Auth tests MUST use a clean context: `test.use({ storageState: { cookies: [], origins: [] } })`
-- Credentials: `USERS.admin.email` / `USERS.admin.password` from `tests/utils/test-data.ts`
+- Credentials: `USERS.admin.email` / `USERS.admin.password` from `tests/utils/test-data.ts` — backed by `process.env.DEV_ACCOUNTANT_EMAIL` / `DEV_ACCOUNTANT_PASSWORD` / `DEV_ACCOUNTANT_NAME` (dev environment; the `.env` file separates `DEV_*` and `STAGING_*` credential sections, never mix them)
 - Base URL: `process.env.BASE_URL`
 - Mailpit: `MAILPIT_BASE_URL`, `MAILPIT_USERNAME`, `MAILPIT_PASSWORD` (for registration email flow)
 

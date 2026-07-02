@@ -65,7 +65,7 @@ no storageState dependency
 | `login.spec.ts` | — | Valid login redirects to dashboard, shows "Hello Michel" greeting |
 
 ## Notes
-- After successful login, dashboard shows `Hello Michel` (admin name from `ADMIN_NAME` env)
+- After successful login, dashboard shows `Hello Michel` (admin name from `DEV_ACCOUNTANT_NAME` env)
 - Azure SSO login opens a Microsoft OAuth flow — not automatable in headless mode
 - Registration flow: invite email → click link → answer accountant question → fill email/password → fill profile → complete
 - Cloudflare Turnstile widget fires continuous requests — use `waitForURL` instead of `networkidle` after submit

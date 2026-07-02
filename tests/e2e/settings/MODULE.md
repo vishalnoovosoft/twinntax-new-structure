@@ -39,7 +39,7 @@ currentVatRate  = page.locator('[data-testid="current-vat-rate"], [class*="vat-r
 ```
 
 ## Test Data
-- Freelancer email: `jelvinberin@freelancer.com` (from `FREELANCER_EMAIL` env)
+- Freelancer email: `jelvinberin@freelancer.com` (from `DEV_FREELANCER_EMAIL` env)
 - VAT rates to test: `0`, `6`, `12`, `21` (standard Belgian VAT rates)
 - Dynamic test value: use `Date.now() % 3` to pick from valid rates
 

@@ -46,7 +46,7 @@ Accueil, Configuration, Clients, Logs, Workflows, Rémunérations, Notes de frai
 ```
 
 ## Test Data
-- Admin greeting text: `/hello michel/i` (name from `ADMIN_NAME` env = "Michel")
+- Admin greeting text: `/hello michel/i` (name from `DEV_ACCOUNTANT_NAME` env = "Michel")
 
 ## Playwright Agent
 ```

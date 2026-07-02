@@ -49,7 +49,7 @@ When given a Jira story number and module name, ALWAYS follow this sequence:
 2. **Read skill file** — `qa-documentation/skills/{module}-testing.md` for TC patterns and assertions
 3. **Create spec** in `tests/e2e/{module}/TWIN-XXXXX-story-name.spec.ts`
 4. Tag every test `@TWIN-XXXXX` where XXXXX is the Jira issue number
-5. Never hardcode credentials — always use `process.env.ADMIN_EMAIL`, etc.
+5. Never hardcode credentials — always use `process.env.DEV_ACCOUNTANT_EMAIL`, etc.
 
 ### Module → File Mapping
 
@@ -92,7 +92,7 @@ Examples:
 ### Critical Rules (NEVER break these)
 
 - NEVER hardcode `QkRd` or any base64 `?i=` value — always read at runtime from URL
-- NEVER hardcode credentials — use `process.env.ADMIN_EMAIL`, `process.env.ADMIN_PASSWORD`, etc.
+- NEVER hardcode credentials — use `process.env.DEV_ACCOUNTANT_EMAIL`, `process.env.DEV_ACCOUNTANT_PASSWORD`, etc.
 - NEVER skip `waitForLoadState('networkidle')` after navigation
 - Use `[aria-label*="Auteur"]` partial match for Droits d'Auteur sidebar (apostrophe encoding issue)
 - Fill `Nom` and `Email` BEFORE `Prénom` in configuration forms (Vue reactivity bug)

@@ -123,7 +123,7 @@ reason          = page.locator('textarea[name*="reason"], input[name*="reason"]'
 ```
 
 ## Test Data
-- Known freelancer: `jelvinberin@freelancer.com` (from `FREELANCER_EMAIL` env)
+- Known freelancer: `jelvinberin@freelancer.com` (from `DEV_FREELANCER_EMAIL` env)
 - Company param (`?i=`): read dynamically from URL — `QkRd` is example only
 - Invoice amounts: use small values (e.g., `100.00`) for test records
 - VAT rates: `0`, `6`, `12`, `21` (Belgian standard rates)
