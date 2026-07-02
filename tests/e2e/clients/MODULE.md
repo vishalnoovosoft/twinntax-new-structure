@@ -64,9 +64,18 @@ storageState: .auth/user.json
 | Spec File | Jira | What is Tested |
 |---|---|---|
 | `companies.spec.ts` | — | Sidebar opens, all 4 tabs visible (Tous, Mes clients, Non attribués, Citoyens) |
+| `TWIN-11454-bulk-assign-responsible.spec.ts` | TWIN-11454 | Bulk "Assigner un rôle" scopes to selected clients only, assigns owner/responsible/assistant to multiple clients correctly and within a time budget |
 
 ## Notes
 - Tab labels include live counts: "Tous 18", "Mes clients 5" — always use partial regex match like `/^tous/i`
 - `waitForLoadState('networkidle')` is required after tab clicks — the app fetches filtered results
 - Citizens tab route: `/accountant-companies/citizens`
 - Client detail page URL pattern: `/accountant-companies/{id}`
+- Bulk assign responsible: `Plus` button (top-right toolbar) → `Assigner un rôle` menu item opens the "Assignation en masse des responsables" dialog
+- Row selection uses a custom `<img alt="check"|"uncheck">` per row (not a native checkbox) — click the image in `td:first-child`, not `input[type=checkbox]`
+- With zero rows selected, the dialog warns the change applies to ALL clients (`n'avez pas sélectionné`) — always assert this warning is hidden after selecting specific rows, before clicking Confirmer, to avoid accidentally mutating every client
+- Dialog fields (`Propriétaire`, `Responsable`, `Assistant`) are `react-select` multi-selects — click the label's sibling `input`, then pick a `role=option`
+- Clicking `Confirmer` triggers a SECOND native confirm prompt ("irréversible" warning, Oui/Non) — must click `Oui` before the action actually runs
+- Table columns (0-indexed `td`): 8 = Propriétaire, 9 = Responsable, 10 = Assistant
+- Known dev sandbox quirk: all 4 sample users (`Michel John Company`, `John Cena`, `Maxwell romen`, `Jassos jagga`) are already assigned to every role on every client from prior bulk-import test runs — assertions should check for presence after the action rather than assuming an empty "before" state
+- `TWIN-11454-bulk-assign-responsible.spec.ts` uses `test.describe.serial` + `beforeAll`/`afterAll` to share ONE browser window across both test cases (instead of Playwright's default fresh window per test) — needed for demo recordings. Run it standalone with `--no-deps` to also skip the separate `setup` project login window: `npx playwright test tests/e2e/clients/TWIN-11454-bulk-assign-responsible.spec.ts --project=agent-clients --headed --no-deps` (requires a valid `.auth/user.json` already saved)

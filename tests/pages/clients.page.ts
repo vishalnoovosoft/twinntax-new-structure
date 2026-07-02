@@ -44,4 +44,61 @@ export class ClientsPage extends BasePage {
   async assertClientVisible(name: string) {
     await expect(this.page.getByText(name).first()).toBeVisible();
   }
+
+  // ─── Bulk assign responsible (TWIN-11454) ────────────────────────────────
+
+  private readonly roleColumn = { owner: 8, responsible: 9, assistant: 10 } as const;
+
+  private rowFor(clientName: string) {
+    return this.page.locator('table tbody tr', { hasText: clientName }).first();
+  }
+
+  async deselectAllRows() {
+    const headerCheckbox = this.page.locator('table thead input[type="checkbox"]').first();
+    if (await headerCheckbox.isChecked().catch(() => false)) {
+      await headerCheckbox.uncheck();
+      await this.page.waitForTimeout(300);
+    }
+  }
+
+  async selectClientRow(clientName: string) {
+    await this.rowFor(clientName).locator('td:first-child img').click();
+    await this.page.waitForTimeout(200);
+  }
+
+  async openAssignRoleDialog() {
+    await this.page.getByRole('button', { name: /^plus$/i }).first().click();
+    await this.page.getByRole('menuitem', { name: /assigner un rôle/i }).click();
+    await this.page.waitForTimeout(500);
+    return this.page.getByRole('dialog').first();
+  }
+
+  /** Visible when the bulk action targets ALL clients instead of the current selection. */
+  assignRoleAppliesToAllWarning(dialog: import('@playwright/test').Locator) {
+    return dialog.getByText(/n'avez pas sélectionné/i);
+  }
+
+  async selectAssignRoleUser(
+    dialog: import('@playwright/test').Locator,
+    role: 'Propriétaire' | 'Responsable' | 'Assistant',
+    userName: string,
+  ) {
+    await dialog.locator(`label:has-text("${role}")`).locator('..').locator('input').first().click();
+    await this.page.getByRole('option', { name: userName, exact: true }).click();
+    await this.page.waitForTimeout(200);
+  }
+
+  async confirmAssignRole(dialog: import('@playwright/test').Locator) {
+    await dialog.getByRole('button', { name: /^confirmer$/i }).click();
+    // A second, irreversible-action confirmation prompt follows — accept it.
+    await this.page.getByRole('button', { name: /^oui$/i }).click();
+  }
+
+  async cancelAssignRole(dialog: import('@playwright/test').Locator) {
+    await dialog.getByRole('button', { name: /^annuler$/i }).click();
+  }
+
+  async getRoleAssignees(clientName: string, role: 'owner' | 'responsible' | 'assistant'): Promise<string> {
+    return this.rowFor(clientName).locator('td').nth(this.roleColumn[role]).innerText();
+  }
 }

@@ -15,6 +15,8 @@ Tests the accountant's client portfolio: company listing, 4 tabs (Tous/Mes clien
 - Agent: `agent-clients` (depends on `setup`)
 - Page object: `tests/pages/clients.page.ts`
 - Known test client: `CHIK PROF CONSTRUCT`
+- Demo banner (optional): `showTestBanner(page, testInfo.title)` from `tests/utils/demo-banner.ts` overlays a styled on-page banner with the running test's name — used in headed/demo runs (e.g. TWIN-11454 specs). Call it AFTER the page has actually navigated/loaded (not before `goto`, which just wastes the dwell on a blank page), and again after any later `goto`/`reload` since navigation replaces the DOM. It awaits a 2.5s dwell by default (3rd `dwellMs` param) so the banner stays readable before the next action runs
+- Single-window demo pattern: for a multi-TC spec meant to be watched headed, use `test.describe.serial` with a shared `page` created once in `beforeAll` (`browser.newContext({ storageState: AUTH_FILE })` + `context.newPage()`) and closed in `afterAll`, instead of the default fresh-context-per-test fixture — keeps one browser window open across all TCs. Run standalone with `--no-deps` to also skip the separate `setup` project's login window (see `TWIN-11454-bulk-assign-responsible.spec.ts`)
 
 ---
 
@@ -27,6 +29,8 @@ Tests the accountant's client portfolio: company listing, 4 tabs (Tous/Mes clien
 | Client detail page opens | TC: click client name → assert URL contains client ID |
 | New client can be added | TC: click Add → fill form → save → assert in listing |
 | RBAC: non-admin cannot X | TC: login as non-admin → assert element not visible or 403 |
+| Bulk action should target only selected clients | TC: select N clients → open bulk dialog → assert "applies to all" warning hidden |
+| Bulk assign should apply to multiple clients/users correctly and quickly | TC: select clients → assign role fields → confirm within time budget → assert assignees present on targets, unchanged on control |
 
 ---
 
@@ -61,6 +65,24 @@ Tests the accountant's client portfolio: company listing, 4 tabs (Tous/Mes clien
 ### TC05 — Citizens tab shows citizens listing
 1. Open sidebar → click Clients → click Citoyens tab
 2. Assert URL contains `/citizens` or tab content changes
+
+### TC06 — Bulk assign responsible scopes to selected clients only (TWIN-11454)
+1. Goto `/accountant-companies`
+2. `clients.deselectAllRows()` then `clients.selectClientRow(name)` for each target client
+3. `clients.openAssignRoleDialog()` (Plus → "Assigner un rôle")
+4. Assert `clients.assignRoleAppliesToAllWarning(dialog)` is hidden (proves the selection scoped the action instead of defaulting to "all clients")
+5. `clients.cancelAssignRole(dialog)` → assert dialog hidden
+
+### TC07 — Bulk assign responsible applies owner/responsible/assistant to multiple clients (TWIN-11454)
+1. Goto `/accountant-companies`
+2. Capture a control (unselected) client's current owner/responsible/assistant text as baseline
+3. Select 2+ target clients via `clients.selectClientRow(name)`
+4. Open the dialog, assert the "applies to all" warning is hidden
+5. `clients.selectAssignRoleUser(dialog, role, userName)` for Propriétaire, Responsable, Assistant
+6. Time `clients.confirmAssignRole(dialog)` → dialog-hidden transition. Internally this clicks `Confirmer`, THEN accepts a second native "irréversible" Oui/Non prompt by clicking `Oui` — the action does not run until that second prompt is accepted
+7. Assert the confirm+accept round trip is under the confirm timeout (AC: "quickly/optimally")
+8. Reload → assert each target client's role cells now contain the assigned user names
+9. Assert the control client's role cells are unchanged from the baseline (proves scoping — no leakage to unselected clients)
 
 ---
 
@@ -99,6 +121,9 @@ await expect(page).toHaveURL(/accountant-companies\/\d+/);
 | Search filters correctly | ✅ |
 | Client detail opens | ✅ |
 | Table renders without error | ✅ |
+| Bulk assign responsible scopes to selected clients only | ✅ |
+| Bulk assign responsible applies owner/responsible/assistant to multiple clients, unselected clients untouched | ✅ |
+| Bulk assign confirm completes within time budget | ✅ |
 
 ---
 
